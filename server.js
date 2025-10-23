@@ -2,13 +2,14 @@ const express = require('express');
 const session = require('express-session');
 const bodyParser = require('body-parser');
 const bcrypt = require('bcryptjs');
-const sqlite3 = require('sqlite3').verbose();
+const Database = require('better-sqlite3');
 const path = require('path');
 const multer = require('multer');
 const fs = require('fs');
+const Module = require('module');
 
 const app = express();
-const db = new sqlite3.Database('./database.db');
+const db = new Database('./database.db');
 
 // File upload setup
 const uploadDir = path.join(__dirname, 'public', 'uploads');
@@ -152,3 +153,7 @@ app.delete('/api/notes/:id', ensureLoggedIn, (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Server running on http://localhost:' + PORT));
+
+
+
+module.exports = app;
